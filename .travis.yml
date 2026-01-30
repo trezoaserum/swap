@@ -11,13 +11,13 @@ git:
   submodules: true
 
 before_deploy:
-  - anchor build --verifiable
+  - trezoaanchor build --verifiable
   - echo "### SHA256 Checksums" > release_notes.md
   - sha256sum target/deploy/serum_swap.so > binary.txt
   - sha256sum target/idl/serum_swap.json > idl.txt
   - cat *.txt >> release_notes.md
   - echo "" >> release_notes.md
-  - echo "Built with Anchor [${ANCHOR_VERSION}](https://github.com/project-serum/anchor/releases/tag/${ANCHOR_VERSION})." >> release_notes.md
+  - echo "Built with Anchor [${ANCHOR_VERSION}](https://github.com/trezoa-serum/trezoaanchor/releases/tag/${ANCHOR_VERSION})." >> release_notes.md
 
 deploy:
   provider: releases
@@ -36,20 +36,20 @@ _defaults: &defaults
   before_install:
   - nvm install $NODE_VERSION
   - npm install -g mocha
-  - npm install -g @project-serum/anchor
-  - npm install -g @project-serum/serum
-  - npm install -g @project-serum/common
-  - npm install -g @solana/spl-token
+  - npm install -g @trezoa-serum/trezoaanchor
+  - npm install -g @trezoa-serum/serum
+  - npm install -g @trezoa-serum/common
+  - npm install -g @trezoa/tpl-token
   - sudo apt-get install -y pkg-config build-essential libudev-dev
-  - sh -c "$(curl -sSfL https://release.solana.com/${SOLANA_VERSION}/install)"
-  - export PATH="/home/travis/.local/share/solana/install/active_release/bin:$PATH"
+  - sh -c "$(curl -sSfL https://release.trezoa.com/${SOLANA_VERSION}/install)"
+  - export PATH="/home/travis/.local/share/trezoa/install/active_release/bin:$PATH"
   - export NODE_PATH="/home/travis/.nvm/versions/node/${NODE_VERSION}/lib/node_modules/:${NODE_PATH}"
-  - yes | solana-keygen new
-  - cargo install --git https://github.com/project-serum/anchor --tag ${ANCHOR_VERSION} anchor-cli --locked
+  - yes | trezoa-keygen new
+  - cargo install --git https://github.com/trezoa-serum/trezoaanchor --tag ${ANCHOR_VERSION} trezoaanchor-cli --locked
 
 jobs:
   include:
     - <<: *defaults
       name: Runs the tests
       script:
-        - pushd deps/serum-dex/dex && cargo build-bpf && popd && anchor test
+        - pushd deps/serum-dex/dex && cargo build-bpf && popd && trezoaanchor test

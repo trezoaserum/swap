@@ -24,12 +24,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6b2d54853319fd101b8dd81de382bcbf3e03410a64d8928bbee85a3e7dcde483"
 
 [[package]]
-name = "anchor-attribute-access-control"
+name = "trezoaanchor-attribute-access-control"
 version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "86cf179906fc142ba02424665a0ba0f3fcc1dec20a95d07e3359379cfdfb5715"
 dependencies = [
- "anchor-syn",
+ "trezoaanchor-syn",
  "anyhow",
  "proc-macro2",
  "quote",
@@ -38,12 +38,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "anchor-attribute-account"
+name = "trezoaanchor-attribute-account"
 version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c144eac802153bf4533aa50d37fc9aa73d5d64387c6b5248eab51543db6692dd"
 dependencies = [
- "anchor-syn",
+ "trezoaanchor-syn",
  "anyhow",
  "bs58 0.4.0",
  "proc-macro2",
@@ -53,35 +53,35 @@ dependencies = [
 ]
 
 [[package]]
-name = "anchor-attribute-constant"
+name = "trezoaanchor-attribute-constant"
 version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "57b3019d1bddc493dad84829f43b6450048f8f0091bdc9dcee20b555a99937a2"
 dependencies = [
- "anchor-syn",
+ "trezoaanchor-syn",
  "proc-macro2",
  "syn",
 ]
 
 [[package]]
-name = "anchor-attribute-error"
+name = "trezoaanchor-attribute-error"
 version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f5c6ba5011fbc310554fa0052e964f2f0a2d620bf17512c244bc2cef6d35e3d5"
 dependencies = [
- "anchor-syn",
+ "trezoaanchor-syn",
  "proc-macro2",
  "quote",
  "syn",
 ]
 
 [[package]]
-name = "anchor-attribute-event"
+name = "trezoaanchor-attribute-event"
 version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "608ce44a5c10a7b76dff241b680250cd4e995e1d22ad0247008b596b8cc22950"
 dependencies = [
- "anchor-syn",
+ "trezoaanchor-syn",
  "anyhow",
  "proc-macro2",
  "quote",
@@ -89,12 +89,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "anchor-attribute-interface"
+name = "trezoaanchor-attribute-interface"
 version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "eb0c8b0cbc9cd6e2d7f060ec60ec3920471b04ccdeebd2ff2549d1de564c35ef"
 dependencies = [
- "anchor-syn",
+ "trezoaanchor-syn",
  "anyhow",
  "heck",
  "proc-macro2",
@@ -103,12 +103,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "anchor-attribute-program"
+name = "trezoaanchor-attribute-program"
 version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9a6c07c3d524b2e9fa3dcc4e5bc9e660bd8e47984503a9860b5f2f368e0ce8f7"
 dependencies = [
- "anchor-syn",
+ "trezoaanchor-syn",
  "anyhow",
  "proc-macro2",
  "quote",
@@ -116,12 +116,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "anchor-attribute-state"
+name = "trezoaanchor-attribute-state"
 version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6146252bc46d04b3a7db1510f6793fec9650546c796bbf15d12f9d2ab9f9f208"
 dependencies = [
- "anchor-syn",
+ "trezoaanchor-syn",
  "anyhow",
  "proc-macro2",
  "quote",
@@ -129,12 +129,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "anchor-derive-accounts"
+name = "trezoaanchor-derive-accounts"
 version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d25596c2dba67c76b69ef8309e2ede97b18315f1f424003d0facd4e4fae71fd9"
 dependencies = [
- "anchor-syn",
+ "trezoaanchor-syn",
  "anyhow",
  "proc-macro2",
  "quote",
@@ -142,43 +142,43 @@ dependencies = [
 ]
 
 [[package]]
-name = "anchor-lang"
+name = "trezoaanchor-lang"
 version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c9e65418ea57a3cbe3815eaa379278a650b8e3c34e32f4a1b8e99d966d4ad147"
 dependencies = [
- "anchor-attribute-access-control",
- "anchor-attribute-account",
- "anchor-attribute-constant",
- "anchor-attribute-error",
- "anchor-attribute-event",
- "anchor-attribute-interface",
- "anchor-attribute-program",
- "anchor-attribute-state",
- "anchor-derive-accounts",
+ "trezoaanchor-attribute-access-control",
+ "trezoaanchor-attribute-account",
+ "trezoaanchor-attribute-constant",
+ "trezoaanchor-attribute-error",
+ "trezoaanchor-attribute-event",
+ "trezoaanchor-attribute-interface",
+ "trezoaanchor-attribute-program",
+ "trezoaanchor-attribute-state",
+ "trezoaanchor-derive-accounts",
  "base64 0.13.0",
  "bincode",
  "borsh",
  "bytemuck",
- "solana-program",
+ "trezoa-program",
  "thiserror",
 ]
 
 [[package]]
-name = "anchor-spl"
+name = "trezoaanchor-tpl"
 version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "362427b7620190bae716daee6aaf2a12022b289c7b87673ad124a3c83bee85ac"
 dependencies = [
- "anchor-lang",
+ "trezoaanchor-lang",
  "serum_dex",
- "solana-program",
- "spl-associated-token-account",
- "spl-token",
+ "trezoa-program",
+ "tpl-associated-token-account",
+ "tpl-token",
 ]
 
 [[package]]
-name = "anchor-syn"
+name = "trezoaanchor-syn"
 version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e825987fd005baa5d58f8456bac83de019109576752467c04bbbecf44c9e288f"
@@ -1011,9 +1011,9 @@ dependencies = [
 name = "serum-swap"
 version = "0.4.1"
 dependencies = [
- "anchor-lang",
- "anchor-spl",
- "solana-program",
+ "trezoaanchor-lang",
+ "trezoaanchor-tpl",
+ "trezoa-program",
 ]
 
 [[package]]
@@ -1033,8 +1033,8 @@ dependencies = [
  "num_enum",
  "safe-transmute",
  "serde",
- "solana-program",
- "spl-token",
+ "trezoa-program",
+ "tpl-token",
  "static_assertions",
  "thiserror",
  "without-alloc",
@@ -1066,7 +1066,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "solana-frozen-abi"
+name = "trezoa-frozen-abi"
 version = "1.8.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bc1012d3d2ab907d942511eefa9e49dc411eeefda964c744ab431e5a4788decd"
@@ -1080,13 +1080,13 @@ dependencies = [
  "serde",
  "serde_derive",
  "sha2",
- "solana-frozen-abi-macro",
- "solana-logger",
+ "trezoa-frozen-abi-macro",
+ "trezoa-logger",
  "thiserror",
 ]
 
 [[package]]
-name = "solana-frozen-abi-macro"
+name = "trezoa-frozen-abi-macro"
 version = "1.8.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2c02e8365ddbab83f2004041032a48e2b9e3b42a3fc44c318aebc96dce6bf920"
@@ -1098,7 +1098,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "solana-logger"
+name = "trezoa-logger"
 version = "1.8.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "298885f4c7c704df17fa48ddf1a1582032e13174bc7e0e8ada57ca62740e8a98"
@@ -1109,7 +1109,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "solana-program"
+name = "trezoa-program"
 version = "1.8.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d115ccafc326625e378cd8b4122a2e6a6666ad7907d165e9384a76ecbdb7b745"
@@ -1138,15 +1138,15 @@ dependencies = [
  "serde_derive",
  "sha2",
  "sha3",
- "solana-frozen-abi",
- "solana-frozen-abi-macro",
- "solana-logger",
- "solana-sdk-macro",
+ "trezoa-frozen-abi",
+ "trezoa-frozen-abi-macro",
+ "trezoa-logger",
+ "trezoa-sdk-macro",
  "thiserror",
 ]
 
 [[package]]
-name = "solana-sdk-macro"
+name = "trezoa-sdk-macro"
 version = "1.8.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "91983679137d5a342cc99f56dbb418def7af5712a5edb2636d3637c897962f9b"
@@ -1159,17 +1159,17 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-associated-token-account"
+name = "tpl-associated-token-account"
 version = "1.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "393e2240d521c3dd770806bff25c2c00d761ac962be106e14e22dd912007f428"
 dependencies = [
- "solana-program",
- "spl-token",
+ "trezoa-program",
+ "tpl-token",
 ]
 
 [[package]]
-name = "spl-token"
+name = "tpl-token"
 version = "3.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "93bfdd5bd7c869cb565c7d7635c4fafe189b988a0bdef81063cd9585c6b8dc01"
@@ -1178,7 +1178,7 @@ dependencies = [
  "num-derive",
  "num-traits",
  "num_enum",
- "solana-program",
+ "trezoa-program",
  "thiserror",
 ]
 

@@ -1,11 +1,11 @@
 const assert = require("assert");
-const anchor = require("@project-serum/anchor");
-const Account = anchor.web3.Account;
-const Transaction = anchor.web3.Transaction;
-const BN = anchor.BN;
-const OpenOrders = require("@project-serum/serum").OpenOrders;
-const TOKEN_PROGRAM_ID = require("@solana/spl-token").TOKEN_PROGRAM_ID;
-const serumCmn = require("@project-serum/common");
+const trezoaanchor = require("@trezoa-serum/trezoaanchor");
+const Account = trezoaanchor.web3.Account;
+const Transaction = trezoaanchor.web3.Transaction;
+const BN = trezoaanchor.BN;
+const OpenOrders = require("@trezoa-serum/serum").OpenOrders;
+const TOKEN_PROGRAM_ID = require("@trezoa/tpl-token").TOKEN_PROGRAM_ID;
+const serumCmn = require("@trezoa-serum/common");
 const utils = require("./utils");
 
 // Taker fee rate (bps).
@@ -13,10 +13,10 @@ const TAKER_FEE = 0.0022;
 
 describe("swap", () => {
   // Configure the client to use the local cluster.
-  anchor.setProvider(anchor.Provider.env());
+  trezoaanchor.setProvider(trezoaanchor.Provider.env());
 
   // Swap program client.
-  const program = anchor.workspace.SerumSwap;
+  const program = trezoaanchor.workspace.SerumSwap;
 
   // Accounts used to setup the orderbook.
   let ORDERBOOK_ENV,
@@ -30,8 +30,8 @@ describe("swap", () => {
     marketBVaultSigner;
 
   // Open orders accounts on the two markets for the provider.
-  const openOrdersA = new anchor.web3.Account();
-  const openOrdersB = new anchor.web3.Account();
+  const openOrdersA = new trezoaanchor.web3.Account();
+  const openOrdersB = new trezoaanchor.web3.Account();
 
   it("BOILERPLATE: Sets up two markets with resting orders", async () => {
     ORDERBOOK_ENV = await utils.setupTwoMarkets({
@@ -71,7 +71,7 @@ describe("swap", () => {
       authority: program.provider.wallet.publicKey,
       dexProgram: utils.DEX_PID,
       tokenProgram: TOKEN_PROGRAM_ID,
-      rent: anchor.web3.SYSVAR_RENT_PUBKEY,
+      rent: trezoaanchor.web3.SYSVAR_RENT_PUBKEY,
     };
     SWAP_A_USDC_ACCOUNTS = {
       ...SWAP_USDC_A_ACCOUNTS,
@@ -100,7 +100,7 @@ describe("swap", () => {
         authority: program.provider.wallet.publicKey,
         market: marketA._decoded.ownAddress,
         dexProgram: utils.DEX_PID,
-        rent: anchor.web3.SYSVAR_RENT_PUBKEY,
+        rent: trezoaanchor.web3.SYSVAR_RENT_PUBKEY,
       },
       instructions: [
         await OpenOrders.makeCreateAccountTransaction(
@@ -164,12 +164,12 @@ describe("swap", () => {
       program.provider.wallet.publicKey
     );
 
-    // Should get the rent exemption sol back.
+    // Should get the rent exemption trz back.
     const solChange = afterAccount.lamports - beforeAccount.lamports;
     assert.ok(solChange === 23352768);
   });
 
-  it("Does not pay rent exemption sol in a single transaction", async () => {
+  it("Does not pay rent exemption trz in a single transaction", async () => {
     // Balance before the tx.
     const beforeAccount = await program.provider.connection.getAccountInfo(
       program.provider.wallet.publicKey
@@ -195,7 +195,7 @@ describe("swap", () => {
           authority: program.provider.wallet.publicKey,
           market: marketA._decoded.ownAddress,
           dexProgram: utils.DEX_PID,
-          rent: anchor.web3.SYSVAR_RENT_PUBKEY,
+          rent: trezoaanchor.web3.SYSVAR_RENT_PUBKEY,
         },
       })
     );
@@ -219,7 +219,7 @@ describe("swap", () => {
       program.provider.wallet.publicKey
     );
 
-    // Only paid transaction fees. No rent exemption sol.
+    // Only paid transaction fees. No rent exemption trz.
     const solChange = beforeAccount.lamports - afterAccount.lamports;
     // The fee to create the account toggles between +- 64 lamports.
     // So we must adjust for that here.
@@ -361,7 +361,7 @@ describe("swap", () => {
               authority: program.provider.wallet.publicKey,
               dexProgram: utils.DEX_PID,
               tokenProgram: TOKEN_PROGRAM_ID,
-              rent: anchor.web3.SYSVAR_RENT_PUBKEY,
+              rent: trezoaanchor.web3.SYSVAR_RENT_PUBKEY,
             },
           }
         );
@@ -427,7 +427,7 @@ describe("swap", () => {
               authority: program.provider.wallet.publicKey,
               dexProgram: utils.DEX_PID,
               tokenProgram: TOKEN_PROGRAM_ID,
-              rent: anchor.web3.SYSVAR_RENT_PUBKEY,
+              rent: trezoaanchor.web3.SYSVAR_RENT_PUBKEY,
             },
           }
         );

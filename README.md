@@ -30,11 +30,11 @@ cd deps/serum-dex/dex/ && cargo build-bpf && cd ../../../
 
 ### Build
 
-[Anchor](https://github.com/project-serum/anchor) is used for developoment, and it's
-recommended workflow is used here. To get started, see the [guide](https://project-serum.github.io/anchor/getting-started/introduction.html).
+[Anchor](https://github.com/trezoa-serum/trezoaanchor) is used for developoment, and it's
+recommended workflow is used here. To get started, see the [guide](https://trezoa-serum.github.io/trezoaanchor/getting-started/introduction.html).
 
 ```bash
-anchor build --verifiable
+trezoaanchor build --verifiable
 ```
 
 The `--verifiable` flag should be used before deploying so that your build artifacts
@@ -43,19 +43,19 @@ can be deterministically generated with docker.
 ### Test
 
 ```bash
-anchor test
+trezoaanchor test
 ```
 
 ### Verify
 
-To verify the program deployed on Solana matches your local source code, install
+To verify the program deployed on Trezoa matches your local source code, install
 docker, `cd programs/swap`, and run
 
 ```bash
-anchor verify <program-id | write-buffer>
+trezoaanchor verify <program-id | write-buffer>
 ```
 
-A list of build artifacts can be found under [releases](https://github.com/project-serum/swap/releases).
+A list of build artifacts can be found under [releases](https://github.com/trezoa-serum/swap/releases).
 
 
 ### Run the Test
@@ -63,5 +63,5 @@ A list of build artifacts can be found under [releases](https://github.com/proje
 Run the test
 
 ```
-anchor test
+trezoaanchor test
 ```

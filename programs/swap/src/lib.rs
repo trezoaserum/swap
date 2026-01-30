@@ -601,7 +601,7 @@ pub struct MarketAccounts<'info> {
     pub bids: AccountInfo<'info>,
     #[account(mut)]
     pub asks: AccountInfo<'info>,
-    // The `spl_token::Account` that funds will be taken from, i.e., transferred
+    // The `tpl_token::Account` that funds will be taken from, i.e., transferred
     // from the user into the market's vault.
     //
     // For bids, this is the base currency. For asks, the quote.
